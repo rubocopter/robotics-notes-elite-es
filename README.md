@@ -14,7 +14,7 @@ El instalador comprueba que los archivos correspondan a Committee of Zero 1.1.0 
 
 ## Desinstalar o actualizar
 
-- Para volver al estado anterior, abre `Desinstalar.cmd`, selecciona la carpeta del juego y pulsa **Desinstalar**. El respaldo se guarda en `%LOCALAPPDATA%\Onitaku\RNESteamES\Instalador`.
+- Para volver al estado anterior, abre `Desinstalar.cmd`, selecciona la carpeta del juego y pulsa **Desinstalar**. El respaldo se guarda en `%LOCALAPPDATA%\Onitaku\RNESteamES\Instalador`. Windows expande `%LOCALAPPDATA%` al perfil del usuario que ejecutó el instalador en ese equipo; por ejemplo, `C:\Users\Nombre\AppData\Local`. `Onitaku\RNESteamES\Instalador` es el nombre de la carpeta de respaldo, no el nombre de una cuenta.
 - Para instalar una versión posterior, cierra el juego, extrae el nuevo ZIP y ejecuta su `Instalar.cmd`. Se conserva el respaldo original de CoZ.
 
 ## Código y derechos
