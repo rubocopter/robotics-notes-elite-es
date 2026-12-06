@@ -12,9 +12,22 @@ Descarga Committee of Zero desde su [página oficial del parche](https://sonome.
 
 ## Descarga e instalación
 
-La descarga para usuarios se publicará en [GitHub Releases](https://github.com/rubocopter/robotics-notes-elite-es/releases), junto con instrucciones de instalación y restauración adecuadas al paquete.
+Las descargas se publicarán en [GitHub Releases](https://github.com/rubocopter/robotics-notes-elite-es/releases). Usa el ZIP adjunto a la versión que quieras instalar. La descarga de código fuente de GitHub contiene el instalador para inspección, mientras que el ZIP de la release incluye los datos que permiten aplicar la traducción.
 
-**Aún no hay un paquete público adjunto.** El repositorio está creado para separar la distribución pública del proyecto privado de trabajo. La versión prevista es `v1.0.0`; el paquete se publicará cuando esté preparado para distribuirse de forma segura y reproducible.
+**Aún no hay un paquete público adjunto.** Cuando esté disponible, estos son los pasos de instalación:
+
+1. Instala Committee of Zero 1.1.0 y cierra el juego y su lanzador.
+2. Descarga el ZIP de la release y extrae todo su contenido en una carpeta.
+3. Ejecuta `Instalar.cmd`. Si Steam tiene varias instalaciones o el instalador no encuentra el juego, indica la carpeta que contiene `Game.exe`. Puedes abrirla desde las propiedades del juego en Steam.
+4. Cuando el instalador confirme el resultado, inicia el juego desde Steam. En el primer inicio se regenerará la caché de la fuente.
+
+El instalador aplica las diferencias a los recursos de tu instalación y comprueba la integridad de cada archivo. Si hay un conflicto con otro mod, indica el archivo afectado y se detiene. Si Windows deniega la escritura en la biblioteca de Steam, puedes volver a ejecutar `Instalar.cmd` como administrador desde tu cuenta habitual.
+
+## Actualización y restauración
+
+Para actualizar, cierra el juego, extrae el ZIP nuevo en una carpeta y ejecuta su `Instalar.cmd`. El instalador conserva el respaldo original de CoZ.
+
+Para restaurar la instalación anterior, cierra el juego y ejecuta `Desinstalar.cmd` desde el ZIP extraído. El respaldo local se conserva en `%LOCALAPPDATA%\Onitaku\RNESteamES\Instalador`, vinculado a la carpeta del juego. Conserva el ZIP extraído y ese respaldo hasta verificar la restauración.
 
 ## Compatibilidad
 
@@ -33,3 +46,12 @@ Abre un [Issue](https://github.com/rubocopter/robotics-notes-elite-es/issues) e 
 Proyecto fan no oficial. No está afiliado ni respaldado por MAGES., Spike Chunsoft o Committee of Zero. Se requiere una copia legítima del juego. Las marcas y los materiales de terceros pertenecen a sus titulares.
 
 Consulta [derechos y reutilización](DERECHOS_Y_REUTILIZACION.md) y el [historial](CHANGELOG.md).
+
+## Código fuente
+
+Los lanzadores CMD usan Windows PowerShell 5.1. La aplicación de diferencias está en `installer/Codec.cs` y la instalación y restauración en `installer/Distribucion.ps1`. Desde un checkout, las pruebas se ejecutan sin Steam y crean sus propios datos temporales.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/Test-Codec.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/Test-Distribution.ps1
+```

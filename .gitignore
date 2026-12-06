@@ -8,3 +8,7 @@
 *.otf
 *.ttf
 *.bin
+/payload/
+/manifest.json
+*.zip
+*.sha256

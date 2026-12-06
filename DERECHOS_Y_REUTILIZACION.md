@@ -4,4 +4,4 @@ Este repositorio es el canal público de distribución de la traducción españo
 
 ROBOTICS;NOTES ELITE, sus guiones, gráficos, marcas y demás contenido pertenecen a MAGES., Spike Chunsoft y sus titulares correspondientes. Committee of Zero mantiene los derechos de su parche y sus materiales. La mención de esos nombres identifica los requisitos y el objeto del proyecto; no implica afiliación ni autorización de sus titulares.
 
-No se deben distribuir aquí archivos originales del juego o de Committee of Zero. Las futuras descargas se limitarán a materiales del proyecto cuya publicación haya sido revisada. La licencia del código de cualquier instalador se indicará junto a dicho código; no se presupone que la traducción o los materiales de terceros compartan esa licencia.
+El código fuente del instalador se publica para inspección bajo la misma reserva de derechos que las demás aportaciones propias del proyecto. Las descargas de la traducción se distribuyen en GitHub Releases y se aplican sobre los recursos del juego y del parche de Committee of Zero que el usuario ya tiene instalados.
