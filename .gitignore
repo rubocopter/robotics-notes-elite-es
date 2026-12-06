@@ -1,0 +1,10 @@
+# Descargas y datos locales
+*.msb
+*.cpk
+*.pak
+*.exe
+*.dll
+*.ttc
+*.otf
+*.ttf
+*.bin
