@@ -1,6 +1,6 @@
 # ROBOTICS;NOTES ELITE en castellano
 
-**Traducción no oficial para la versión de Steam en Windows.** La versión estable `v1.0.0` incluye un instalador gráfico y se ha confirmado dentro del juego.
+**Traducción no oficial para la versión de Steam en Windows.** Requiere una copia legítima del juego. La versión estable `v1.0.0` incluye un instalador gráfico y se ha confirmado dentro del juego.
 
 ## Descargar e instalar
 
@@ -21,4 +21,6 @@ El instalador comprueba que los archivos correspondan a Committee of Zero 1.1.0 
 
 El código fuente del instalador y sus pruebas están en `installer/` y `tests/`. El generador del paquete y los datos de trabajo permanecen en el proyecto privado.
 
-Consulta [derechos y reutilización](DERECHOS_Y_REUTILIZACION.md). El proyecto no está afiliado ni respaldado por MAGES., Spike Chunsoft o Committee of Zero.
+Proyecto de **Onitaku (rubocopter)**, con asistencia de IA. Gracias a **[Committee of Zero](https://github.com/CommitteeOfZero/rne-patch)** por el parche base y sus mejoras. Los derechos de ROBOTICS;NOTES ELITE y de los materiales de origen corresponden a sus respectivos titulares. El proyecto no está afiliado ni respaldado por MAGES., Spike Chunsoft o Committee of Zero.
+
+Consulta [derechos, créditos y reutilización](DERECHOS_Y_REUTILIZACION.md) y conserva los avisos de licencia de terceros que acompañan a la distribución oficial.
