@@ -8,7 +8,7 @@ Proyecto fan de localización al castellano para **ROBOTICS;NOTES ELITE en Steam
 - Windows de 64 bits.
 - **ROBOTICS;NOTES ELITE patch 1.1.0 de Committee of Zero**, instalado previamente. La versión de la traducción debe coincidir con la versión del parche indicada en sus notas de release.
 
-Descarga Committee of Zero desde [sus releases oficiales](https://github.com/CommitteeOfZero/rne-patch/releases). Este proyecto no incluye ni redistribuye el parche.
+Descarga Committee of Zero desde su [página oficial del parche](https://sonome.dareno.me/projects/rne-steam.html). Este proyecto no incluye ni redistribuye el parche.
 
 ## Descarga e instalación
 
