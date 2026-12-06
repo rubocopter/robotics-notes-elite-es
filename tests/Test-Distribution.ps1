@@ -67,7 +67,7 @@ try {
     $cache = Join-Path $game 'languagebarrier/fonts/fontData.bin'
     $gameLock = Join-Path $game 'RNE-ES-instalador.lock'
     $checkout = Split-Path -Parent $PSScriptRoot
-    foreach ($relative in @('Instalar.cmd', 'Desinstalar.cmd', 'installer/Distribucion.ps1', 'installer/Codec.cs')) {
+    foreach ($relative in @('Instalar.cmd', 'Desinstalar.cmd', 'installer/Distribucion.ps1', 'installer/Codec.cs', 'installer/Steam.ps1')) {
         $destination = Join-Path $package $relative
         [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
         [IO.File]::Copy((Join-Path $checkout $relative), $destination)

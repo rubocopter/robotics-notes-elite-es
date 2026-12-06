@@ -37,37 +37,11 @@ function Join-LocalPath($root, $relative, [switch]$AllowReadLink) {
     return $current
 }
 
-function Get-SteamGames {
-    $libraries = @(
-        (Get-ItemPropertyValue -Path 'HKCU:\Software\Valve\Steam' -Name SteamPath -ErrorAction SilentlyContinue)
-        (Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam' -Name InstallPath -ErrorAction SilentlyContinue)
-        (Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Steam')
-    ) | Where-Object { $_ -and [IO.Directory]::Exists($_) } | Select-Object -Unique
-    $extra = foreach ($library in $libraries) {
-        $vdf = Join-Path $library 'steamapps/libraryfolders.vdf'
-        if ([IO.File]::Exists($vdf)) {
-            foreach ($match in [regex]::Matches([IO.File]::ReadAllText($vdf), '(?m)^\s*"path"\s+"([^"]+)"')) {
-                $match.Groups[1].Value.Replace('\\', '\')
-            }
-        }
-    }
-    foreach ($library in @($libraries) + @($extra) | Where-Object { $_ } | Select-Object -Unique) {
-        $acf = Join-Path $library "steamapps/appmanifest_$appId.acf"
-        if (-not [IO.File]::Exists($acf)) { continue }
-        $appManifest = [IO.File]::ReadAllText($acf)
-        $folder = [regex]::Match($appManifest, '(?m)^\s*"installdir"\s+"([^"]+)"').Groups[1].Value
-        if ($folder -and [IO.Path]::GetFileName($folder) -ceq $folder) {
-            $candidate = Join-Path $library "steamapps/common/$folder"
-            if ([IO.File]::Exists((Join-Path $candidate 'Game.exe'))) {
-                [IO.Path]::GetFullPath($candidate).TrimEnd('\')
-            }
-        }
-    }
-}
+. (Join-Path $PSScriptRoot 'Steam.ps1')
 
 function Get-GamePath($manual) {
     if (-not $manual) {
-        $detected = @(Get-SteamGames | Select-Object -Unique)
+        $detected = @(Get-SteamGames $appId)
         if ($detected.Count -eq 1) {
             $manual = $detected[0]
             Write-Host "Instalacion de Steam: $manual"
@@ -367,12 +341,19 @@ function Install-Distribution($state, $managed, $changes, $next) {
         $installed = Get-Hash $target
         $original = $installed
         if ($managed.ContainsKey($entry.path)) { $original = $managed[$entry.path].original }
-        if ($original -ne $entry.expectedBefore) { throw "Base de CoZ modificada o incompatible: $($entry.path)" }
+        if ($original -ne $entry.expectedBefore) {
+            $legacy = $entry.PSObject.Properties['legacyBefore']
+            if ($null -ne $entry.expectedBefore -or $entry.kind -ne 'png' -or
+                $entry.base.path -notin @('bg.cpk', 'system.cpk') -or -not $legacy -or
+                $legacy.Value -isnot [string] -or $legacy.Value -notmatch $hashPattern -or $original -cne $legacy.Value) {
+                throw "Base de CoZ modificada o incompatible: $($entry.path)"
+            }
+        }
         if ($original -and -not $managed.ContainsKey($entry.path)) { Save-Blob $target $original }
         $delta = Join-LocalPath $packageRoot $entry.delta
         Assert-Hash $delta $entry.deltaSha256
 
-        $source = Get-DeltaSource $entry $original
+        $source = Get-DeltaSource $entry $entry.expectedBefore
         Assert-Hash $source $entry.base.sha256
         $output = Join-Path $scratch 'salida'
         [RneDistribution.Codec]::Apply($source, $delta, $output, $entry.kind, $entry.resultSha256)

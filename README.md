@@ -4,9 +4,7 @@
 
 ## Estado
 
-Está disponible la versión previa [v1.0.0-rc.1 para pruebas](https://github.com/rubocopter/robotics-notes-elite-es/releases/tag/v1.0.0-rc.1). Requiere Committee of Zero 1.1.0. Oni confirma que su instalación actual aparece en castellano. El RC usa la fuente Noto de CoZ y cambia un punto del mapa de caracteres, así que sigue siendo una versión previa y no una release estable.
-
-La descarga y su suma SHA-256 están en [Releases](https://github.com/rubocopter/robotics-notes-elite-es/releases). Para una prueba previa, conserva tu copia de seguridad de CoZ y utiliza el desinstalador incluido si quieres restaurarla. Una release estable se publicará después de revisar esta versión previa.
+La versión previa incluye un instalador gráfico en castellano. El ZIP y su suma SHA-256 están en [v1.0.0-rc.2](https://github.com/rubocopter/robotics-notes-elite-es/releases/tag/v1.0.0-rc.2). Queda pendiente la comprobación de esta versión dentro del juego.
 
 ## Requisitos para probar el RC
 
@@ -16,15 +14,15 @@ La descarga y su suma SHA-256 están en [Releases](https://github.com/rubocopter
 
 ## Instalación de prueba
 
-1. Descarga y extrae el ZIP de `v1.0.0-rc.1`.
-2. Ejecuta `Instalar.cmd`. Si Steam no encuentra el juego automáticamente, indica la carpeta que contiene `Game.exe`.
-3. Espera la confirmación y después inicia el juego desde Steam.
+1. Descarga el ZIP de la versión y extrae todo su contenido.
+2. Abre `Instalar.cmd`. La ventana busca el juego en las bibliotecas de Steam. Puedes elegir una de las rutas detectadas o pulsar **Examinar…** y seleccionar la carpeta que contiene `Game.exe`.
+3. Pulsa **Instalar**. Cuando la ventana confirme la instalación, abre el juego desde Steam.
 
 El instalador comprueba los archivos de CoZ antes de modificarlos y se detiene si detecta cambios incompatibles. Esta versión previa cambia la fuente y el mapa de caracteres. Conserva el ZIP hasta confirmar que todo funciona.
 
 ## Restauración y actualizaciones
 
-Ejecuta `Desinstalar.cmd` desde el mismo ZIP extraído para restaurar los archivos originales. El instalador conserva su respaldo en `%LOCALAPPDATA%\Onitaku\RNESteamES\Instalador`.
+Abre `Desinstalar.cmd`, confirma la carpeta del juego y pulsa **Desinstalar** para restaurar los archivos originales. El instalador conserva su respaldo en `%LOCALAPPDATA%\Onitaku\RNESteamES\Instalador`.
 
 Para actualizar, cierra el juego, extrae el ZIP nuevo y ejecuta su `Instalar.cmd`. Se mantiene el respaldo original de CoZ.
 

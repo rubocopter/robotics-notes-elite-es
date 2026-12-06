@@ -1,7 +1,10 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
+if not "%~1"=="" goto consola
+start "" /b "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0installer\Ventana.ps1" -Accion Instalar
+exit /b %ERRORLEVEL%
+
+:consola
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0installer\Distribucion.ps1" -Accion Instalar %*
-set "RNE_EXIT=%ERRORLEVEL%"
-if "%~1"=="" pause
-exit /b %RNE_EXIT%
+exit /b %ERRORLEVEL%
