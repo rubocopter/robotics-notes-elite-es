@@ -15,3 +15,9 @@ La traducción deriva de una obra comercial y del parche de Committee of Zero. E
 Para comunicar una cuestión de derechos o atribución, utiliza los canales del [perfil del proyecto](https://github.com/rubocopter) o una [incidencia](https://github.com/rubocopter/robotics-notes-elite-es/issues) sin adjuntar materiales protegidos ni datos personales. Los avisos y licencias de las dependencias deben conservarse al utilizar o redistribuir componentes conforme a sus propios términos.
 
 Consulta las licencias y avisos que acompañan al paquete de la release; la publicación del instalador para inspección no modifica las licencias de sus dependencias. No se afirma que los recursos traducidos estén bajo una licencia de código abierto.
+
+## Implementación diferencial
+
+El instalador aplica diferencias comprimidas de recursos binarios y gráficos mediante el decodificador C# de `installer/Codec.cs` (`RNEDIFF1` y `RNEPIX01`), sobre una base local verificada. La fuente `noto.ttc` de CoZ se comprueba en la instalación del usuario. Estos componentes no se relicencian por este aviso; cualquier código o recurso de terceros que se distribuya conserva su licencia original.
+
+La consulta y creación de forks dentro de GitHub se rigen por los [términos de GitHub](https://docs.github.com/es/site-policy/github-terms/github-terms-of-service); no constituyen una licencia general de reutilización fuera de los permisos aplicables.
