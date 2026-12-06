@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v1.0.1 — 2026-12-06
+
+- Los puntos suspensivos del diálogo se dibujan a ras de línea.
+- Las 21 pantallas de la introducción comparten los mismos márgenes y tienen saltos de línea ajustados al texto en castellano.
+
 ## v1.0.0 — 2026-12-06
 
 - Primera versión estable, instalada y comprobada dentro del juego.
